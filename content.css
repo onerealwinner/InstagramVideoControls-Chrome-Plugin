@@ -1,0 +1,133 @@
+.igvc-bar {
+  position: absolute;
+  left: 8px;
+  /* Leave room for Instagram's mute/unmute button in the bottom-right corner */
+  right: 56px;
+  bottom: 8px;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font: 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: auto;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.igvc-host:hover > .igvc-bar,
+.igvc-bar.igvc-paused,
+.igvc-bar.igvc-menu-open,
+.igvc-bar:focus-within {
+  opacity: 1;
+}
+
+.igvc-bar button {
+  all: unset;
+  cursor: pointer;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  /* Small gap between an icon and its number (↺ 10, ◀◀ 2x) */
+  gap: 2px;
+  -webkit-touch-callout: none;
+}
+
+.igvc-bar .igvc-icon:empty,
+.igvc-bar .igvc-num:empty {
+  display: none;
+}
+
+.igvc-bar button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.igvc-bar button.igvc-active {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.igvc-bar .igvc-rewind,
+.igvc-bar .igvc-ff {
+  font-size: 11px;
+}
+
+/* Pull the double arrows together; the padding cancels the trailing spacing */
+.igvc-bar .igvc-rewind .igvc-icon,
+.igvc-bar .igvc-ff .igvc-icon {
+  letter-spacing: -2px;
+  padding-right: 2px;
+}
+
+.igvc-bar button:focus-visible {
+  outline: 2px solid #fff;
+}
+
+.igvc-bar .igvc-play {
+  font-size: 15px;
+}
+
+.igvc-bar .igvc-speed {
+  min-width: 40px;
+  font-size: 12px;
+}
+
+/* Hold menu for rewind / fast-forward / speed */
+.igvc-bar .igvc-menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  display: grid;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.8);
+  box-sizing: border-box;
+}
+
+.igvc-bar .igvc-menu[hidden] {
+  display: none;
+}
+
+.igvc-bar .igvc-menu .igvc-menu-item {
+  min-width: 40px;
+  font-size: 12px;
+}
+
+.igvc-bar .igvc-menu .igvc-current {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.igvc-bar .igvc-seek {
+  flex: 1 1 auto;
+  min-width: 40px;
+  height: 4px;
+  margin: 0 4px;
+  cursor: pointer;
+  accent-color: #fff;
+}
+
+.igvc-bar .igvc-time {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0.9;
+}
+
+/* Narrow players (e.g. small feed thumbnails): drop the time label */
+.igvc-bar.igvc-narrow .igvc-time {
+  display: none;
+}

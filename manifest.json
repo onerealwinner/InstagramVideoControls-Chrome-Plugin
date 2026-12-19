@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Instagram Video Controls",
+  "version": "1.0.0",
+  "description": "Adds standard video controls (play/pause, ±10s, rewind, fast-forward, speed, seek bar) to Instagram videos.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
